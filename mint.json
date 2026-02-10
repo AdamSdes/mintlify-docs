@@ -1,0 +1,117 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Anisign API",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/light.svg"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#0D9373",
+    "light": "#07C983",
+    "dark": "#0D9373",
+    "anchors": {
+      "from": "#0D9373",
+      "to": "#07C983"
+    }
+  },
+  "topbarLinks": [
+    {
+      "name": "Support",
+      "url": "mailto:support@anisign.com"
+    }
+  ],
+  "topbarCtaButton": {
+    "name": "Dashboard",
+    "url": "https://anisign.com/dashboard"
+  },
+  "tabs": [
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "anchors": [
+    {
+      "name": "GitHub",
+      "icon": "github",
+      "url": "https://github.com/anisign"
+    },
+    {
+      "name": "Community",
+      "icon": "discord",
+      "url": "https://discord.gg/anisign"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Начало работы",
+      "pages": [
+        "introduction",
+        "quickstart",
+        "development"
+      ]
+    },
+    {
+      "group": "Основы",
+      "pages": [
+        "essentials/markdown",
+        "essentials/code",
+        "essentials/images",
+        "essentials/settings",
+        "essentials/navigation"
+      ]
+    },
+    {
+      "group": "API Documentation",
+      "pages": [
+        "api-reference/introduction"
+      ]
+    },
+    {
+      "group": "Auth",
+      "pages": [
+        "api-reference/auth/token",
+        "api-reference/auth/refresh",
+        "api-reference/auth/logout"
+      ]
+    },
+    {
+      "group": "User",
+      "pages": [
+        "api-reference/user/list",
+        "api-reference/user/get",
+        "api-reference/user/get-by-username",
+        "api-reference/user/search",
+        "api-reference/user/create",
+        "api-reference/user/update-nickname",
+        "api-reference/user/update-avatar",
+        "api-reference/user/update-banner",
+        "api-reference/user/get-avatar",
+        "api-reference/user/get-banner"
+      ]
+    },
+    {
+      "group": "Anime",
+      "pages": [
+        "api-reference/anime/list",
+        "api-reference/anime/list-by-kind",
+        "api-reference/anime/list-by-rating",
+        "api-reference/anime/list-by-status",
+        "api-reference/anime/search",
+        "api-reference/anime/get"
+      ]
+    },
+    {
+      "group": "Genre",
+      "pages": [
+        "api-reference/genre/list",
+        "api-reference/genre/get"
+      ]
+    }
+  ],
+  "footerSocials": {
+    "github": "https://github.com/anisign",
+    "discord": "https://discord.gg/anisign"
+  }
+}

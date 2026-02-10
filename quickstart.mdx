@@ -1,80 +1,83 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Быстрый старт"
+description: "Начните работу с Anisign API за несколько минут"
 ---
 
-## Get started in three steps
+# Быстрый старт
 
-Get your documentation site running locally and make your first customization.
+Следуйте этим шагам, чтобы начать работу с Anisign API.
 
-### Step 1: Set up your local environment
+## 1. Базовый URL
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+Все запросы отправляются на:
 
-### Step 2: Deploy your changes
+```
+http://207.154.237.52:8000
+```
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+<Info>
+  API возвращает ответы в формате JSON.
+</Info>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## 2. Сделайте первый запрос
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+<CodeGroup>
+```bash cURL
+curl -X 'GET' \
+  'http://207.154.237.52:8000/user/?page=1&limit=5' \
+  -H 'accept: application/json'
+```
 
-### Step 3: Go live
+```javascript JavaScript
+const response = await fetch(
+  "http://207.154.237.52:8000/user/?page=1&limit=5",
+  { headers: { Accept: "application/json" } }
+);
+const users = await response.json();
+console.log(users);
+```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+```python Python
+import requests
 
-## Next steps
+response = requests.get(
+    "http://207.154.237.52:8000/user/",
+    params={"page": 1, "limit": 5},
+    headers={"Accept": "application/json"}
+)
+print(response.json())
+```
+</CodeGroup>
 
-Now that you have your docs running, explore these key features:
+## 3. Проверьте ответ
+
+Успешный ответ выглядит так:
+
+```json
+[
+  {
+    "email": "whyroma",
+    "nickname": "whyroma",
+    "user_avatar": "./uploads/avatars/dfaad63b-...-e321.png",
+    "status": "user",
+    "username": "whyroma",
+    "user_banner": "./uploads/banners/dfaad63b-...-e321.png",
+    "id": "dfaad63b-4a3f-4bf0-9ed3-e5d007e9e321"
+  }
+]
+```
+
+<Check>
+  Поздравляем! Вы успешно сделали первый запрос к Anisign API.
+</Check>
+
+## Следующие шаги
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="API Reference" icon="book" href="/api-reference/introduction">
+    Изучите все доступные эндпоинты
+  </Card>
+  <Card title="Разработка" icon="code" href="/development">
+    Рекомендации по разработке
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

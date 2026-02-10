@@ -1,35 +1,57 @@
 ---
-title: 'Code blocks'
-description: 'Display inline code and code blocks'
-icon: 'code'
+title: "Примеры кода"
+description: "Блоки кода и подсветка синтаксиса"
 ---
 
-## Inline code
+# Примеры кода
 
-To denote a `word` or `phrase` as code, enclose it in backticks (`).
+## Блоки кода
 
-```
-To denote a `word` or `phrase` as code, enclose it in backticks (`).
-```
+Используйте тройные обратные кавычки для блоков кода:
 
-## Code blocks
-
-Use [fenced code blocks](https://www.markdownguide.org/extended-syntax/#fenced-code-blocks) by enclosing code in three backticks and follow the leading ticks with the programming language of your snippet to get syntax highlighting. Optionally, you can also write the name of your code after the programming language.
-
-```java HelloWorld.java
-class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
+```javascript
+const greeting = "Hello, Anisign!";
+console.log(greeting);
 ```
 
-````md
-```java HelloWorld.java
-class HelloWorld {
-    public static void main(String[] args) {
-        System.out.println("Hello, World!");
-    }
-}
+## Группы кода
+
+Показывайте один и тот же пример на разных языках:
+
+<CodeGroup>
+```javascript JavaScript
+fetch("https://api.anisign.com/v1/data", {
+  method: "GET",
+  headers: {
+    Authorization: "Bearer ask_ваш_ключ",
+  },
+});
 ```
-````
+
+```python Python
+import requests
+
+response = requests.get(
+    "https://api.anisign.com/v1/data",
+    headers={"Authorization": "Bearer ask_ваш_ключ"}
+)
+```
+
+```go Go
+req, _ := http.NewRequest("GET", "https://api.anisign.com/v1/data", nil)
+req.Header.Set("Authorization", "Bearer ask_ваш_ключ")
+client := &http.Client{}
+resp, _ := client.Do(req)
+```
+</CodeGroup>
+
+## Подсветка строк
+
+```javascript {3-5}
+const config = {
+  apiKey: "ask_ваш_ключ",
+  baseUrl: "https://api.anisign.com",
+  version: "v1",
+  timeout: 5000,
+};
+```
